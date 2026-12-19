@@ -1,0 +1,7 @@
+# This folder holds the landing page only. Each slideshow folder is its own
+# git repo, published on its own; the recipe stays private.
+/*
+!/.gitignore
+!/index.html
+!/assets/
+.DS_Store

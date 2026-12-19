@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Travel Slideshows</title>
+<meta name="description" content="Photo and video slideshows from our travels: Peru, the Philippines and Nepal.">
+<meta name="theme-color" content="#14110f">
+<style>
+  :root {
+    --ink: #f4ede4; --muted: #b9ad9f; --faint: #7d7166; --bg: #14110f; --card: #1d1916; --line: #3a322b;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 17px/1.55 var(--sans); }
+  header { max-width: 1120px; margin: 0 auto; padding: clamp(48px, 9vw, 104px) 24px 28px; }
+  .eyebrow { font: 600 12px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
+  h1 { font: 400 clamp(40px, 7vw, 76px)/1.02 var(--serif); margin: 14px 0 18px; letter-spacing: -.01em; }
+  h1 em { font-style: italic; color: #e9b98a; }
+  .intro { max-width: 640px; color: var(--muted); margin: 0; }
+  main { max-width: 1120px; margin: 0 auto; padding: 12px 24px 80px; display: grid; gap: 36px; }
+  .show { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); background: var(--card);
+          border: 1px solid var(--line); border-radius: 18px; overflow: hidden; color: inherit; text-decoration: none;
+          transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
+  .show:hover, .show:focus-visible { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 18px 50px rgba(0,0,0,.45); outline: none; }
+  .show:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .show:nth-child(even) .cover { order: 2; }
+  .cover { position: relative; margin: 0; min-height: 300px; overflow: hidden; background: #000; }
+  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 6s ease; }
+  .show:hover .cover img { transform: scale(1.05); }
+  .cover figcaption { position: absolute; left: 16px; bottom: 14px; font: 600 11px/1 var(--sans); letter-spacing: .22em;
+          text-transform: uppercase; color: #fff; background: rgba(0,0,0,.45); padding: 7px 10px; border-radius: 999px;
+          -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .body { padding: clamp(24px, 3.4vw, 40px); display: flex; flex-direction: column; gap: 14px; }
+  .when { font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  h2 { font: 400 clamp(28px, 3.4vw, 38px)/1.1 var(--serif); margin: 0; }
+  h2 small { display: block; font: italic 400 .52em/1.4 var(--serif); color: var(--muted); margin-top: 6px; }
+  .body p { margin: 0; color: #ddd3c7; }
+  .route { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .route b { color: var(--ink); font-weight: 600; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+  .facts span { font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; }
+  .watch { margin-top: auto; padding-top: 8px; font: 600 15px/1 var(--sans); color: var(--accent); display: inline-flex; align-items: center; gap: 10px; }
+  .watch i { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; flex: none; }
+  .watch i::after { content: ""; border-left: 11px solid var(--bg); border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px; }
+  .peru { --accent: #e8a35c; } .philippines { --accent: #4fc3b8; } .nepal { --accent: #e0775a; }
+  footer { max-width: 1120px; margin: 0 auto; padding: 0 24px 56px; color: var(--faint); font-size: 14px; }
+  @media (max-width: 820px) {
+    .show, .show:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+    .show:nth-child(even) .cover { order: 0; }
+    .cover { min-height: 0; aspect-ratio: 16 / 9; }
+  }
+  @media (prefers-reduced-motion: reduce) { .show, .cover img { transition: none; } .show:hover .cover img { transform: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Photo &amp; video slideshows</div>
+  <h1>Travel <em>Slideshows</em></h1>
+  <p class="intro">Our trips, told in photos, short clips and music. Each show opens with a choice of the <b>Full</b> show or a <b>Quick</b> one of the best moments, and has an album to browse every picture. Press play, go fullscreen, and turn the sound up.</p>
+</header>
+
+<main>
+  <a class="show peru" href="https://yasmas.github.io/peru-2026-slideshow/">
+    <figure class="cover"><img src="assets/covers/peru.jpg" alt="A turquoise glacial lake below snow-capped Andean peaks" loading="eager"><figcaption>Peru</figcaption></figure>
+    <div class="body">
+      <div class="when">September – October 2026</div>
+      <h2>Peru · Vintage Rides Andes<small>Two weeks on motorcycles across the high Andes</small></h2>
+      <p>A motorcycle journey from Arequipa over the altiplano: the Colca Canyon, Cusco and the Sacred Valley, Machu Picchu, a long ride down the eastern road toward the Amazon, and back over the passes to Lake Titicaca and its floating reed islands.</p>
+      <div class="route"><b>Route:</b> Arequipa · Cabanaconde · Espinar · Cusco · Ollantaytambo · Machu Picchu · Quincemil · Macusani · Lake Titicaca · Arequipa</div>
+      <div class="facts"><span>12 chapters</span><span>250 frames</span><span>14 clips</span><span>Full ≈ 20 min · Quick ≈ 13 min</span></div>
+      <span class="watch"><i></i>Watch the slideshow</span>
+    </div>
+  </a>
+
+  <a class="show philippines" href="https://yasmas.github.io/philippines-2025-slideshow/">
+    <figure class="cover"><img src="assets/covers/philippines.jpg" alt="Paraw sailboats at sunset off Boracay" loading="lazy"><figcaption>Philippines</figcaption></figure>
+    <div class="body">
+      <div class="when">December 2025</div>
+      <h2>Philippines<small>Five stops across the islands, with Gilad &amp; Ivy</small></h2>
+      <p>From the old walls of Manila to Boracay's white beach and sunset sails, a family Christmas in Pampanga, island hopping among the limestone cliffs of El Nido, and a boat into the Underground River at Sabang — ending with New Year's fireworks back in Manila.</p>
+      <div class="route"><b>Chapters:</b> Manila · Boracay · San Luis · El Nido · Sabang</div>
+      <div class="facts"><span>Route map</span><span>367 frames</span><span>54 clips</span><span>Full ≈ 24 min · Quick ≈ 11 min</span></div>
+      <span class="watch"><i></i>Watch the slideshow</span>
+    </div>
+  </a>
+
+  <a class="show nepal" href="https://yasmas.github.io/nepal-2024-slideshow/">
+    <figure class="cover"><img src="assets/covers/nepal.jpg" alt="Snow-covered Himalayan peaks above a mountain valley" loading="lazy"><figcaption>Nepal</figcaption></figure>
+    <div class="body">
+      <div class="when">March – April 2024</div>
+      <h2>Mustang — The Legendary Expedition<small>Royal Enfield Classic 350s, from the Terai to the roof of the world</small></h2>
+      <p>Kathmandu's temples and bazaars, elephants and rhinos in Chitwan, then the ride north up the Kali Gandaki — the world's deepest gorge — to Marpha and the holy temple of Muktinath, dawn over Dhaulagiri, and the long descent home through Bandipur, Gorkha and Nuwakot.</p>
+      <div class="route"><b>Route:</b> Kathmandu · Chitwan · Tansen · Pokhara · Kali Gandaki · Marpha · Muktinath · Begnas Lake · Bandipur · Gorkha · Nuwakot · Kathmandu</div>
+      <div class="facts"><span>21 chapters</span><span>381 frames</span><span>43 clips</span><span>Full ≈ 33 min</span></div>
+      <span class="watch"><i></i>Watch the slideshow</span>
+    </div>
+  </a>
+</main>
+
+<footer>Best on a big screen with sound. On iPhone or iPad, add a show to the Home Screen to watch it without the browser bars.</footer>
+</body>
+</html>
